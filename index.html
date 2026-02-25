@@ -137,10 +137,29 @@ document.getElementById("app").innerHTML = `<div class="progress"><div class="pr
 }
 
 function checkAnswer(index){
-if(index === questions[currentQuestion].c){ score++; }
-currentQuestion++;
-showQuestion();
-}
+  clearInterval(timer);
+  const q = questions[currentQuestion];
+  const btn = document.getElementById(`opt${index}`);
+  const correctBtn = document.getElementById(`opt${q.c}`);
+
+  if(index === q.c){
+    btn.classList.add('answer-correct');
+    score++;
+  } else {
+    btn.classList.add('answer-wrong');
+    correctBtn.classList.add('answer-correct');
+  }
+
+  // блокируем все кнопки после выбора
+  q.a.forEach((_, i) => {
+    document.getElementById(`opt${i}`).disabled = true;
+  });
+
+  // показываем кнопку Next с небольшой задержкой (например 800 мс)
+  setTimeout(() => {
+    document.getElementById("nextBtn").style.display = "block";
+  }, 800); // 800 миллисекунд = 0.8 секунды
+ }
 
 function showResult(){
 let iq = 80 + (score/totalQuestions)*40;
@@ -153,3 +172,4 @@ document.getElementById("app").innerHTML = `<h2>Natija</h2>
 </script>
 </body>
 </html>
+
